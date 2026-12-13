@@ -1,0 +1,2 @@
+# Architecture
+StateGraph routes input to read or transfer validation. High-value transfers interrupt and resume using an in-memory checkpointer. The ledger enforces amount, beneficiary, funds and idempotency. The caller-supplied customer is a synthetic identity, not authentication. Golden data is independent expected output. Exact grounding checks citation and policy text. CI exports JUnit, coverage and Allure raw results.
