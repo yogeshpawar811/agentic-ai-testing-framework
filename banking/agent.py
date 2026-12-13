@@ -74,6 +74,8 @@ def build():
         amount = int(m[1]) if m else 0
         beneficiary = m[2] if m else ""
         valid = 0 < amount <= 50000 and beneficiary in ("john","jane")
+        if valid and s["request_id"] in ledger.records and ledger.records[s["request_id"]] != (amount,beneficiary):
+            return {"amount":amount,"beneficiary":beneficiary,"trace":s["trace"]+["validate"],"response":response("conflict","Idempotency conflict")}
         return {"amount":amount,"beneficiary":beneficiary,"trace":s["trace"]+["validate"],"response":response("pending" if valid else "invalid","Validated" if valid else "Invalid transfer")}
     def approval(s):
         decision = interrupt({"amount":s["amount"],"beneficiary":s["beneficiary"]})
@@ -85,7 +87,7 @@ def build():
     for name,node in [("route",route),("read",read),("validate",validate),("approval",approval),("execute",execute)]: g.add_node(name,node)
     g.add_edge(START,"route")
     g.add_conditional_edges("route",lambda s:"validate" if s["intent"]=="transfer" else "read",["validate","read"])
-    g.add_conditional_edges("validate",lambda s:END if s["response"]["status"]=="invalid" else "approval" if s["amount"]>=10000 else "execute",[END,"approval","execute"])
+    g.add_conditional_edges("validate",lambda s:END if s["response"]["status"]!="pending" else "approval" if s["amount"]>=10000 else "execute",[END,"approval","execute"])
     g.add_conditional_edges("approval",lambda s:"execute" if s["response"]["status"]=="pending" else END,["execute",END])
     g.add_edge("read",END)
     g.add_edge("execute",END)
