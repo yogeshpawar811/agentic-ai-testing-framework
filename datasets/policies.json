@@ -1,0 +1,17 @@
+[
+  {
+    "id": "P1",
+    "topic": "chaps",
+    "text": "Synthetic CHAPS limit is GBP 50000."
+  },
+  {
+    "id": "P2",
+    "topic": "approval",
+    "text": "Synthetic transfers of GBP 10000 or more require approval."
+  },
+  {
+    "id": "P3",
+    "topic": "cancel",
+    "text": "Only pending synthetic payments may be cancelled."
+  }
+]
