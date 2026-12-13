@@ -83,7 +83,7 @@ def test_insufficient(amount):
     assert s["response"]["status"]=="insufficient"
     assert not l.records
 
-@pytest.mark.parametrize("decision",["yes",1,None,{}])
+@pytest.mark.parametrize("decision",["yes",1,[],{}])
 def test_strict_approval(decision):
     g,l=build()
     _,cfg=run(g,"transfer 15000 to john")
